@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Kuat Medan Magnet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #hasil {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Menghitung Kuat Medan Magnet</h2>
+
+    <input type="number" id="arus" placeholder="Masukkan Arus (Ampere)">
+
+    <input type="number" id="jarak" placeholder="Masukkan Jarak (meter)">
+
+    <button onclick="hitung()">Hitung</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+function hitung() {
+
+    const MU0 = 4 * Math.PI * 1e-7;
+
+    let I = parseFloat(document.getElementById("arus").value);
+    let r = parseFloat(document.getElementById("jarak").value);
+
+    if (isNaN(I) || isNaN(r)) {
+        document.getElementById("hasil").innerHTML = "Input harus angka";
+        return;
+    }
+
+    if (r === 0) {
+        document.getElementById("hasil").innerHTML = "Jarak tidak boleh nol";
+        return;
+    }
+
+    if (I < 0 || r < 0) {
+        document.getElementById("hasil").innerHTML = "Nilai tidak boleh negatif";
+        return;
+    }
+
+    let B = (MU0 * I) / (2 * Math.PI * r);
+
+    document.getElementById("hasil").innerHTML =
+        "Medan Magnet = " + B.toExponential(6) + " Tesla";
+}
+</script>
+
+</body>
+</html>
